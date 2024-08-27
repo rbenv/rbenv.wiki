@@ -104,6 +104,7 @@ Hooks are looked for in `$RBENV_HOOK_PATH`, which is composed of:
 
 1. `$RBENV_HOOK_PATH` (external value)
 1. `$RBENV_ROOT/rbenv.d`
+1. `/usr/etc/rbenv.d` (from rbenv v1.4.0)
 1. `/usr/local/etc/rbenv.d`
 1. `/etc/rbenv.d`
 1. `/usr/lib/rbenv/hooks`
