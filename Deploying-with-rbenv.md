@@ -41,10 +41,9 @@ Such invocation ensures that:
 
 Applications deployed via a containerized architecture (e.g. Docker) should generally **not use rbenv**.
 
-Originally, rbenv was designed to achieve isolation between projects running on the same host system. Containerized runtimes are a more sophisticated mechanism for isolation and thus do not benefit from rbenv. Instead, just base the container for your Ruby-based app on one of the publicly available [base images for Ruby](https://hub.docker.com/_/ruby).
+Originally, rbenv was designed to achieve isolation between projects running on the same host system. Containerized runtimes are a more sophisticated isolation mechanism and thus generally _do not benefit_ from rbenv. In fact, using rbenv in this case could only be adding [unnecessary overhead](https://github.com/rbenv/rbenv/wiki/Comparison-of-version-managers).
 
-The bottom line is: if you see rbenv used in a Dockerfile, they blew it.
-
+If the only purpose of rbenv inside a Docker container is to use the `rbenv install` command to compile a _single Ruby version_, the container setup can be made simpler by [using ruby-build directly](https://github.com/rbenv/ruby-build?tab=readme-ov-file#usage). Better yet, consider basing your container on one of the [official Ruby base images](https://hub.docker.com/_/ruby).
 
   [chef-ruby_build]: https://github.com/fnichol/chef-ruby_build#readme
   [chef-rbenv]: https://github.com/fnichol/chef-rbenv#readme
